@@ -1669,7 +1669,26 @@ if os_darwin
   module_suffix = 'so'
 endif
 
+<<<<<<< HEAD
 build_gir = get_option('introspection')
+=======
+if graphene_has_sse2 or graphene_has_gcc
+  message('Need aligned memory due to the use of SSE2 or GCC vector instructions')
+
+  if os_win32 and cc.get_id() == 'gcc'
+    add_project_arguments(['-mstackrealign'], language: 'c')
+  endif
+endif
+
+introspection_enabled = get_option('introspection')
+if introspection_enabled and meson.version().version_compare('>= 0.54.0')
+  gi_dep = dependency('gobject-introspection-1.0', version: '>= 1.65.1', required: true,
+    fallback: ['gobject-introspection', 'girepo_dep'],
+  )
+endif
+
+subdir('gtk/css')
+>>>>>>> ci-introspection
 subdir('gdk')
 subdir('gtk')
 subdir('modules')
