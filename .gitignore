@@ -5,3 +5,9 @@ subprojects/*.wrap
 
 # Jules AI session logs (auto-generated, not needed in repo)
 .jules/sessions/
+
+# Runtime state
+.hypernexus/
+*.pid
+**/.build_success
+go/.build_success
