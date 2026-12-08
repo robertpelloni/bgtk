@@ -411,66 +411,10 @@ bobgui_public_sources = files([
   'bobguiwindowcontrols.c',
   'bobguiwindowgroup.c',
   'bobguiwindowhandle.c',
-  'modules/visual/imgui/bobguiimgui.c',
-  'modules/media/audio/bobguiaudio.c',
-  'modules/network/bobguinetwork.c',
-  'modules/core/data/bobguidata.c',
-  'modules/media/3d/bobgui3d.c',
-  'modules/media/physics/bobguiphysics.c',
-  'modules/core/state/bobguistate.c',
-  'modules/core/brain/bobguibrain.c',
-  'modules/system/live/bobguilive.c',
-  'modules/visual/dsl/bobguidsl.c',
-  'modules/visual/design/bobguidesign.c',
-  'modules/visual/graph/bobguigraph.c',
-  'modules/network/remote/bobguiremote.c',
-  'modules/core/compute/bobguicompute.c',
-  'modules/media/spatial/bobguispatial.c',
-  'modules/system/security/bobguisecurity.c',
-  'modules/system/plugin/bobguiplugin.c',
-  'modules/core/script/bobguiscript.c',
-  'modules/network/sync/bobguisync.c',
-  'modules/tools/test/bobguitest.c',
-  'modules/media/timeline/bobguitimeline.c',
-  'modules/network/cloud/bobguicloud.c',
-  'modules/system/vfs/bobguivfs.c',
-  'modules/network/web/bobguiweb.c',
-  'modules/visual/actionregistry/bobguiactionregistry.c',
-  'modules/visual/chart/bobguichart.c',
-  'modules/visual/commandpalette/bobguicommandpalette.c',
-  'modules/system/iot/bobguiiot.c',
-  'modules/visual/dock/bobguidock.c',
-  'modules/system/shell/bobguishell.c',
-  'modules/core/i18n/bobguii18n.c',
-  'modules/tools/report/bobguireport.c',
-  'modules/system/package/bobguipackage.c',
-  'modules/media/gis/bobguigis.c',
-  'modules/media/shader/bobguishader.c',
-  'modules/core/quantum/bobguiquantum.c',
-  'modules/core/reflect/bobguireflect.c',
-  'modules/core/layout/bobguilayout.c',
-  'modules/tools/studio/bobguistudio.c',
-  'modules/core/stream/bobguistream.c',
-  'modules/media/holograph/bobguiholograph.c',
-  'modules/core/meta/bobguimeta.c',
-  'modules/system/vision/bobguivision.c',
-  'modules/core/entity/bobguientity.c',
-  'modules/visual/rhi/bobguirhi.c',
-  'modules/system/input/bobguiinput.c',
-  'modules/media/audio/bobguiaudiowidgets.c',
-  'modules/system/ipc/bobguiipc.c',
-  'modules/visual/workbench/bobguiworkbench.c',
-  'modules/media/audio/bobguipluginhost.c',
-  'modules/media/audio/bobguimidi2.c',
-  'modules/system/os/bobguios.c',
-  'modules/core/brain/bobguitranslate.c',
-  'modules/core/autonomous/bobguiautonomous.c',
-  'modules/system/omni/bobguiomni.c',
-  'modules/core/realtime/bobguirealtime.c',
-  'modules/media/bio/bobguibio.c',
-  'modules/core/fin/bobguifin.c',
-  'modules/network/blockchain/bobguiblockchain.c',
-  'modules/tools/forge/bobguiforge.c',
+# Modules .c stubs (60 files) are unimplemented (empty G_DEFINE bodies,
+# g_new0 on opaque types) and never compiled; excluded until implemented.
+# Their headers stay public; C++ wrappers in bobgui/cpp/ are the API layer.
+# (stub list archived in git history; re-add files here as they are implemented)
 ])
 
 bobgui_public_sources += bobgui_print_sources
@@ -776,8 +720,6 @@ bobgui_cpp_headers = files([
   'cpp/bobgui.hpp',
   'cpp/canvas.hpp',
   'cpp/command_palette.hpp',
-  'cpp/core_subsystems.hpp',
-  'cpp/tools_subsystems.hpp',
   'cpp/core.hpp',
   'cpp/dashboard_shell.hpp',
   'cpp/database.hpp',
@@ -787,10 +729,8 @@ bobgui_cpp_headers = files([
   'cpp/graphics.hpp',
   'cpp/ipc.hpp',
   'cpp/layout.hpp',
-  'cpp/media.hpp',
   'cpp/module.hpp',
   'cpp/module/core.hpp',
-  'cpp/module/core_pillar.hpp',
   'cpp/module/media.hpp',
   'cpp/module/network.hpp',
   'cpp/module/system.hpp',
@@ -1003,8 +943,18 @@ bobguimarshalers = gnome.genmarshal('bobguimarshalers',
 
 bobguimarshal_h = bobguimarshalers[1]
 
+# Modules headers duplicate core types (e.g. BobguiLayoutManager) and cannot
+# be parsed into the umbrella typebuiltins; their enums are excluded here.
+bobgui_builtin_headers = []
+foreach h : bobgui_public_headers
+  if not h.full_path().replace('\\', '/').contains('/modules/')
+    bobgui_builtin_headers += h
+  endif
+endforeach
+bobgui_builtin_headers += bobgui_deprecated_headers + bobgui_print_headers
+
 bobguitypebuiltins = gnome.mkenums('bobguitypebuiltins',
-  sources: bobgui_public_headers + bobgui_deprecated_headers + bobgui_print_headers,
+  sources: bobgui_builtin_headers,
   c_template: 'bobguitypebuiltins.c.template',
   h_template: 'bobguitypebuiltins.h.template',
   install_dir: bobgui_includedir / 'bobgui-4.0/bobgui',

@@ -22,6 +22,8 @@ namespace cpp {
   // System module exports
   using system::FileSystemWatcher;
   using system::LocalServer;
+  using system::SystemTrayIcon;
+  using system::ServerProcessController;
   
   // Network module exports
   using network::Network;
@@ -52,5 +54,4 @@ namespace cpp {
 }
 }
 
-#endif // BOBGUI_CPP_BOBGUI_HPP#include "media.hpp"
-#include "network.hpp"
+#endif // BOBGUI_CPP_BOBGUI_HPP
