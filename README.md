@@ -1,10 +1,6 @@
-> **FROZEN — 2026-11-19 — Robert's call**
+> **ACTIVE — revived 2026-12-16 — Robert's call**
 >
-> This project is frozen for now. No new features, no upstream rebases or syncs, no version bumps.
->
-> All three toolkit projects — bcs/BTK, bgtk/BOBGUI, and bqt/BQt — are frozen together. No canonical replacement has been picked. Kept as reference / port source only.
->
-> Any revival requires Robert naming one canonical toolkit first in the "bcs bgtk and bqt main" chat.
+> The 2026-11-19 freeze on all three toolkit projects (bcs/BTK, bgtk/BOBGUI, bqt/BQt) is lifted. All three are active projects again; no canonical-winner condition applies.
 >
 > ---
 
