@@ -47,3 +47,13 @@ Whether the renamed `bobgui/` copy compiles as-is is unverified.
 ## Status
 
 Frozen experiment (2026-11-19). Upstream content dates to ~October 2024; 2026 activity was an agent checkpoint commit (2026-10-19), a README rewrite (2026-10-22), a submodule re-pin (2026-11-09, JUCE submodule re-pinned to master), and Protocol #300 sync merges to v1.8.0 (2026-11-15) — no renamed-build verification. If you want GTK, use GTK — this repo is a renaming playground around it, kept as reference for the BQt/BobUI line of experiments (see also the `bqt` repo).
+
+## Split notes (2026-12-16)
+
+Under Robert's split-by-idea direction, no code has been split out
+of bgtk yet. Designation on record: this repo's Go pillar utilities
+(ring buffer, WorkPool, serializer, stylesheet engine, WebSocket
+hub, synth/MIDI utilities) are the strip-mine source for the
+retained Go toolkit core in BQt — future work, not done. The
+renamed GTK tree and the `bobgui/` duplicate remain
+reference-only.
